@@ -9,6 +9,11 @@ function append_path() {
   export PATH=$PATH:$1
 }
 
+# These are also added by most default ~/.profile configurations, but
+# explicitly add here for non-login shells
+append_path "$HOME/bin"
+append_path "$HOME/.local/bin"
+
 # =============================================================================
 # ZSH configuration
 # =============================================================================
