@@ -66,6 +66,7 @@ keybinds clear-defaults=true {
         bind "n" { NewPane; SwitchToMode "Normal"; }
         bind "d" { NewPane "Down"; SwitchToMode "Normal"; }
         bind "r" { NewPane "Right"; SwitchToMode "Normal"; }
+        bind "a" { NewFloatingPane; SwitchToMode "normal"; }
         bind "x" { CloseFocus; SwitchToMode "Normal"; }
         bind "f" { ToggleFocusFullscreen; SwitchToMode "Normal"; }
         bind "z" { TogglePaneFrames; SwitchToMode "Normal"; }
@@ -74,6 +75,11 @@ keybinds clear-defaults=true {
         bind "c" { SwitchToMode "RenamePane"; PaneNameInput 0;}
         bind "i" { TogglePanePinned; SwitchToMode "Normal"; }
         bind ";" { FocusLastPane; }
+        bind "g" { IgnorePaneOutput; SwitchToMode "normal"; }
+        bind "u" { MutePane; SwitchToMode "normal"; }
+        bind "v" { WatchPane; SwitchToMode "normal"; }
+        bind "Shift s" { ToggleStackListOrientation; SwitchToMode "normal"; }
+        bind "Shift z" { ToggleBars; SwitchToMode "normal"; }
     }
     renamepane {
         bind "Ctrl c" "Esc" { UndoRenamePane; SwitchToMode "Pane"; }
@@ -104,6 +110,7 @@ keybinds clear-defaults=true {
         bind "b" { BreakPane; SwitchToMode "Normal"; }
         bind "[" { BreakPaneLeft; SwitchToMode "Normal"; }
         bind "]" { BreakPaneRight; SwitchToMode "Normal"; }
+        bind "u" { MuteTab; SwitchToMode "normal"; }
     }
     renametab {
         bind "Ctrl C" "Esc" { UndoRenameTab; SwitchToMode "Tab"; }
@@ -166,6 +173,7 @@ keybinds clear-defaults=true {
     session {
         bind "Ctrl q" { SwitchToMode "Normal"; }
         bind "d" { Detach; }
+        bind "r" { SwitchToMode "renamesession"; SessionNameInput 0; }
         bind "w" {
             LaunchOrFocusPlugin "session-manager" {
                 floating true
@@ -173,6 +181,12 @@ keybinds clear-defaults=true {
             };
             SwitchToMode "Normal"
         }
+        bind "left" { GoToPreviousSession; SwitchToMode "normal"; }
+        bind "right" { GoToNextSession; SwitchToMode "normal"; }
+        bind "tab" { ToggleSession; SwitchToMode "normal"; }
+        bind "i" { ToggleSessionCard; SwitchToMode "normal"; }
+        bind "n" { GoToNextAttention; SwitchToMode "normal"; }
+        bind "u" { MuteSession; SwitchToMode "normal"; }
         bind "c" {
             LaunchOrFocusPlugin "configuration" {
                 floating true
@@ -197,6 +211,9 @@ keybinds clear-defaults=true {
         bind "[" { FocusHostSession; SwitchToMode "Normal"; }
         bind "]" { FocusGuestSession; SwitchToMode "Normal"; }
         bind "f" { ToggleHostFullscreen; SwitchToMode "Normal"; }
+    }
+    renamesession {
+        bind "Ctrl c" "esc" { UndoRenameSession; SwitchToMode "session"; }
     }
 }
 

@@ -25,7 +25,7 @@ local four_spaces = function()
 end
 api.nvim_create_autocmd('FileType', {
   desc = 'Some languages indent with a different number of spaces',
-  pattern = { 'python', 'rust', 'markdown', 'pants', 'matlab', 'bzl' },
+  pattern = { 'python', 'rust', 'markdown', 'pants', 'matlab', 'bzl', 'kdl' },
   callback = four_spaces,
 })
 -- This might not actually be necessary since you're never editing a man page
