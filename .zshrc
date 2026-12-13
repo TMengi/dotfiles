@@ -6,7 +6,16 @@ export LOCAL_ZSHRC="$HOME/.local_zshrc"
 # Path
 # =============================================================================
 function append_path() {
-  export PATH=$PATH:$1
+  case :${PATH}: in
+    *:${1}:*) ;;
+    *) export PATH=$PATH:$1 ;;
+  esac
+}
+function prepend_path() {
+  case :${PATH}: in
+    *:${1}:*) ;;
+    *) export PATH=$1:$PATH ;;
+  esac
 }
 
 # These are also added by most default ~/.profile configurations, but
@@ -112,6 +121,7 @@ alias gbd='gb | grep -P "(?<=\[)$(git branch --show-current)"' # Downstream bran
 alias gbg='gb | grep gone'
 alias gbsutm='git branch --set-upstream-to master'
 alias gbum='git branch -u master'
+alias gwt='git worktree'
 # Diff
 alias gd='git diff'
 alias gds='git diff --staged'
@@ -123,6 +133,7 @@ alias gduno='git diff @{upstream} --name-only'
 alias gdo='git diff origin/"$(git branch --show-current)"'
 # Commit
 alias ga='git add'
+alias gau='git add --update'
 alias gc='git commit'
 alias gcm='git commit --message'
 alias gca='git commit --amend'
